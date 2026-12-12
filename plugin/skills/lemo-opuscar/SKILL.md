@@ -21,4 +21,6 @@ What changes in skill mode:
 | Library files in scripts and `build.sh` | `$LIB/…`, with `LIB=<path>` at the top of `build.sh`; never `../..` |
 | Demo source | not downloaded. `sh "<skill base directory>/scripts/setup.sh" demo <slug>`, only after your `TREATMENT.md` is written, to read its techniques; it is not meant to be rendered. An Edit & Documentary style is the exception: fetch it before the treatment to use the material tools its `STYLE.md` names in `demo/tools/` (`$LIB/AGENTS.md`, "Treatment first") |
 
+**A film over about three minutes** (a documentary, a long explainer) is built as chapter projects, each 60–90 s with its own `index.html` and mix, joined once at the end with `sh "$LIB/tools/stitch.sh" <film folder> <film>.mp4`: read `$LIB/DIRECTOR.md` §14 before the treatment. Never one page covering the whole length.
+
 Deliver what `$LIB/DIRECTOR.md` §11 lists, in the project folder, and tell the user where it is.

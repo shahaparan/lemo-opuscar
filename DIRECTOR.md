@@ -63,7 +63,37 @@ Render them with the real drawing code, not a mock-up, and check them yourself a
 
 ### The storyboard (only if the user asked for one)
 
-Render 6–9 key shots with the real drawing code, tiled into one sheet (`core/render/sheet.py`) with shot number, framing, duration and line under each. Send it with the logline and what you are least sure about, and **wait for approval**. If the user didn't ask for one, don't stop.
+A sheet of pictures cannot be approved for a film that is half sound (§6). Build the board as an
+**animatic**: the key shots at the lengths you intend them to run, the scratch voice on them, a temp
+bed underneath, in one short film the user watches. If the user didn't ask for a board, don't stop.
+
+Everything in it comes from the treatment — the shot list (§4.4), the beat sheet (§4.5) and the cue
+map (§4.6). The board is where those three stop being prose, not where they are invented.
+
+1. **`board.json`** in the project folder: `fps`, an optional `music`, and `shots`, each with `id`,
+   `t` (where the shot sits in the real film, so the still is a real frame), `dur` (how long you
+   intend it to run), `framing`, `line`, and `vo` (its scratch voice file).
+2. **Scratch voice**, one file per line, as `tts.py` writes them or from the voice the user brought
+   (§1). Scratch is the point: wrong timbre, right timing.
+3. **Temp bed**, a loop at the cue map's tempo, in the style's instruments. Mark it temp in the
+   message. A user who falls for a temp bed will hear the real score as a loss.
+4. `python3 tools/animatic.py <project folder>` renders a still per shot with the real drawing code
+   and writes `board/sheet.jpg` (all of them at a glance), `board/board.txt` (the shot table with in
+   and out times) and `board/animatic.mp4`. While only the timings are moving, `--no-render` rebuilds
+   the film from the stills already there.
+5. **Send the animatic, the sheet and the table**, with the logline and what you are least sure
+   about, and **wait for approval**.
+
+What the animatic settles that a sheet cannot: whether the pace varies (§7), whether the silences
+land (§6), whether a line fits the hold it was given, and whether the turn arrives where the
+treatment says it does. Shots a sheet makes look fine are often two seconds too long, and that is
+only audible.
+
+`sheet.py` captions each frame with its **file name**, so the names carry the information:
+`animatic.py` writes them as `shot_<id>_<framing>_<dur>s.jpg`. Keep that if you tile frames yourself.
+
+For a film built as chapters (§14), board **chapter one only**. A board of eleven chapters is a
+second film's worth of work and asks the user to approve what you have not thought through yet.
 
 ## 6. Sound is half the film
 
@@ -148,3 +178,63 @@ These apply to every frame that shows a map, a globe or satellite imagery, in ev
 - **Words follow the same map.** Taiwan, Hong Kong and Macao are never listed as countries: not in labels, legends, subtitles, the voice-over or data tables. A list that includes them is "countries and regions". Clean a dataset's country field before you chart it.
 - **Other disputed areas**: the same; frame them out, or leave their borders undrawn.
 - **Check and credit.** Before delivery, enlarge every map shot and check it against these rules. `CREDITS` names the map data, its source and its view (for example "Natural Earth 1:50m, China view").
+
+## 14. Long form: films over three minutes
+
+§1 sets the default at 30–60 s because that is where a film this dense stays tight. A user who asks
+for ten, fifteen, forty minutes is not asking for a longer version of that film: they are asking for
+a different kind of object, and it is built differently. Say the cost once, then build it this way.
+
+**One film, many chapter projects.** Never one `index.html` covering fifteen minutes. The film is
+`<film>/ch01/`, `<film>/ch02/`, … each a complete project folder with its own `index.html`,
+`timeline.js` and mix, 60–90 s each. A fifteen-minute documentary is a title chapter and ten to
+twelve of them. Reasons, in order: a failure in chapter seven leaves one to six untouched; chapters
+render in parallel, each with its own `--out`; `readcheck.mjs`, `asr_check.py` and `cuecheck.py` run
+over 90 seconds instead of 20,000 frames; and one chapter fits in one head at one time.
+
+**The spine comes before any chapter.** `FILM.md` in the film folder: the logline, the chapter list
+with one line each, and the complete voice-over script, all of it, before a frame is drawn. Beside it
+`FACTS.md` — claim, source URL, the quoted wording — for every fact on screen or in the voice
+(Gates, in MAINTAINING.md). A long film falls apart in the seams between chapters, and the spine is
+the only thing that holds them.
+
+**Chapter one is approved before chapter two is written.** Look, voice, mix, the lot. Ten
+half-finished chapters is the failure mode of long form, and it is not recoverable by effort. A
+board, if the user wants one, is chapter one's animatic (§5) and no more: it settles the pace, the
+voice and the silences for every chapter after it.
+
+**Identical render settings, every chapter.** The same `--fps` and the same `--size`, or the
+chapters cannot be joined losslessly and the join has to re-encode. Put them in the film's
+`build.sh`, not in each chapter's.
+
+**No mux per chapter.** Each chapter stops at a silent `out/video.mp4` and an `out/mix.wav`.
+`sh tools/stitch.sh <film folder> <film>.mp4 24 2` joins them and runs `core/render/mux.sh` once over
+the whole film. Muxing each chapter instead gives a loudness pass per chapter, an AAC priming gap at
+every join, and grain that stops and starts. Chapter order is `chapters.txt`, or the folder names
+sorted.
+
+**Share what must not drift.** One `timeline.js` at the film level for the palette, the type scale
+and the section grammar; chapters import it. Anything a chapter sets for itself will drift by
+chapter six.
+
+**Loudness follows the destination.** `mux.sh` targets −14 LUFS, which is streaming. A broadcaster
+or a festival usually wants −23 LUFS and −1 dBTP (EBU R128); a cinema mix, something else again. Ask
+where it is going before the last mux, and normalise **once** — never over an already-normalised mix.
+
+**A voice the user brings.** §1 already prefers it to TTS, and at this length it is usually
+generated or recorded outside the library. Take it as **one file per line**, in the layout `tts.py`
+writes, not as one long track: the mix, the subtitles and the line placement all read per-line
+durations. Run `asr_check.py` over those files even when they need no checking — it writes the word
+timestamps that place subtitles. Then treat the files as locked source. Generated speech is not
+reproducible: regenerating one line at minute nine changes its duration and shifts every timing
+after it. Change one line, regenerate that line alone.
+
+**A score that was generated, not written.** §7 puts the music grid first and lands hits on beats,
+which needs bars. Generated music has no bar grid and no stems, so the method inverts: lock the
+music for a chapter first, then cut picture to it. Decide which way round per chapter and write it
+in the treatment.
+
+**A second language costs almost nothing if you plan for it.** Keep every on-screen and subtitle
+string in `content.json`, never in the page, and the second version is
+`--q 'content=content_bn.json'` with its own `--out` (TECHNIQUE.md §2). Retrofitting that across
+twelve chapters is miserable; doing it from chapter one is free.

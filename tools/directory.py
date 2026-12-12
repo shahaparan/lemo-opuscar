@@ -21,7 +21,7 @@ GALLERY = 'https://lemomo-ai.github.io/lemo-opuscar/'
 # what the library keeps (git pathspecs); core/assets/polyhaven models are only used by demo code, which isn't bundled
 KEEP = ['AGENTS.md', 'DIRECTOR.md', 'TECHNIQUE.md', 'MY-STYLES.md', 'LICENSE', 'REUSE.toml', 'package.json', 'package-lock.json',
         'requirements.txt', 'requirements-voice.txt', 'requirements-music.txt', 'core', 'tools/fetch.sh',
-        'tools/assets.json', 'styles/README.md', 'styles/*/STYLE.md', 'styles/*/style.json', 'styles/*/DEMO.md']
+        'tools/assets.json', 'tools/animatic.py', 'tools/stitch.sh', 'styles/README.md', 'styles/*/STYLE.md', 'styles/*/style.json', 'styles/*/DEMO.md']
 DROP = ['core/assets/polyhaven/desk_lamp_arm_01/', 'core/assets/polyhaven/tea_set_01/', 'styles/_template/',
         # the walnut textures come from the "assets" release instead (pack `textures`): the portal's scan reads stray
         # bytes in big JPEGs as download-and-run commands

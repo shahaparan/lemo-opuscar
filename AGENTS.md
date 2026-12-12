@@ -44,6 +44,18 @@ If the user hasn't picked a style:
 - If they have their own styles, list those first, under "My styles" (in their language).
 - Show them the full list below in the chat, in the user's language only: English names (and English category names) for someone writing in English, Chinese names for someone writing in Chinese. Don't drop, merge or rename anything.
 - Link the gallery, where every style has its demo film: https://lemomo-ai.github.io/lemo-opuscar/
+- **Show each suggestion, don't only name it.** A name decides nothing; the demo film decides. Every style has stable addresses, for its `<slug>`:
+
+  | | |
+  |---|---|
+  | Page, with the demo film | `https://lemomo-ai.github.io/lemo-opuscar/styles/<slug>/` (Chinese: `…/zh/styles/<slug>/`) |
+  | Poster | `https://lemomo-ai.github.io/lemo-opuscar/posters/<slug>.jpg` |
+  | Demo film, 720p | `https://lemomo-ai.github.io/lemo-opuscar-films/<slug>.mp4` |
+  | Demo film, full | `https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/<slug>.mp4` |
+  | Every style in one file | `https://lemomo-ai.github.io/lemo-opuscar/llms.txt` — name, logline and page per style |
+
+  Give the poster and the film for each style you suggest, with its logline from `style.json` (`line`, `line_cn`) and what it is good for (`uses`). In a clone the pictures are on disk — `styles/<slug>/poster.jpg`, more frames at `styleboard/img/<slug>_0.jpg` and `styles/<slug>/demo/stills/` — so show those directly where your host can display a picture, and fall back to the addresses above where it cannot. The directory edition carries no pictures or films at all: there, always the addresses.
+- **A reference the user brings** — a picture, a frame, a film they want it to look like — is not a style. Find the closest one or two of ours, show them, and say what differs. When they want that look itself, that is their own style: `MY-STYLES.md`.
 - Then ask them to type the name. The list goes in your own message (a command's output isn't shown to them), and the question is plain text, not `AskUserQuestion`: its few options would hide the rest of the list.
 
 <!-- style-list:start -->
@@ -83,9 +95,11 @@ All 99 styles · 全部风格:
    Skip what their request already answers. Wait for the reply, fill every other gap with a sensible default, sum up the brief in a few lines and start. Don't come back with more questions.
 2. **Treatment.** Write `TREATMENT.md` in the project folder (DIRECTOR.md §4), before you open the demo (an Edit & Documentary style gathers its material first: **Treatment first** above).
 3. **Look.** Render style frames or a model sheet with the real drawing code and check them against `STYLE.md` (DIRECTOR.md §5).
-4. **Storyboard, only if the user asked for it** (DIRECTOR.md §5). **Stop and wait for approval.** Otherwise don't stop.
+4. **Storyboard, only if the user asked for it** (DIRECTOR.md §5): an animatic, not a sheet of pictures — the key shots at their intended lengths with the scratch voice on them and a temp bed under, built from `board.json` by `python3 tools/animatic.py <project folder>`. **Stop and wait for approval.** Otherwise don't stop.
 5. **Produce.** Voice → check → score (can run in parallel) → animation → mix → render (TECHNIQUE.md).
 6. **Self-check and deliver** (DIRECTOR.md §11).
+
+**A film over about three minutes** is built as chapter projects, not one project: read `DIRECTOR.md` §14 before the treatment, and say the cost to the user in the same message as your questions.
 
 Report progress in the user's language. If a step fails, read the error, fix the cause and retry; go back to the user only for a decision or something only they can provide.
 
